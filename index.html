@@ -1,0 +1,795 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JOGA BONITO — Презентация проекта</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --green: #b6ff45;
+    --dark: #080b09;
+    --card: rgba(255,255,255,.055);
+    --muted: #a4aaa5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    background: var(--dark);
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -30%;
+    z-index: -2;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(182,255,69,.13), transparent 28%),
+        radial-gradient(circle at 80% 70%, rgba(65,130,45,.13), transparent 30%),
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,.025), transparent 50%);
+    animation: backgroundMove 12s ease-in-out infinite alternate;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    opacity: .13;
+    background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size: 55px 55px;
+    mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+.orb {
+    position: fixed;
+    width: 330px;
+    height: 330px;
+    border: 1px solid rgba(182,255,69,.13);
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+    animation: rotate 25s linear infinite;
+}
+
+.orb.one {
+    top: -180px;
+    right: -100px;
+}
+
+.orb.two {
+    bottom: -230px;
+    left: -100px;
+    width: 430px;
+    height: 430px;
+    animation-direction: reverse;
+}
+
+@keyframes backgroundMove {
+    from { transform: translate(-2%, -2%) scale(1); }
+    to { transform: translate(2%, 2%) scale(1.12); }
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+.presentation {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    padding: 65px 9%;
+    opacity: 0;
+}
+
+.slide.active {
+    display: flex;
+    opacity: 1;
+}
+
+.slide-content {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+.eyebrow {
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+h1, h2, h3 {
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(65px, 10vw, 145px);
+    line-height: .95;
+    letter-spacing: -3px;
+}
+
+h2 {
+    font-size: clamp(38px, 5vw, 65px);
+    line-height: 1.05;
+    margin-bottom: 24px;
+}
+
+h3 {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.green {
+    color: var(--green);
+}
+
+.subtitle {
+    max-width: 680px;
+    color: #c1c8c2;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-top: 25px;
+}
+
+.author {
+    margin-top: 50px;
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.tag {
+    display: inline-block;
+    border: 1px solid rgba(182,255,69,.35);
+    color: var(--green);
+    border-radius: 30px;
+    padding: 10px 17px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin: 7px 5px 0 0;
+    text-transform: uppercase;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 28px;
+}
+
+.card {
+    padding: 25px;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 12px;
+    backdrop-filter: blur(12px);
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(182,255,69,.5);
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.number {
+    color: var(--green);
+    font-family: 'Oswald', sans-serif;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+ul {
+    list-style: none;
+    margin-top: 20px;
+}
+
+li {
+    color: #d3d8d3;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+li::before {
+    content: "✦";
+    color: var(--green);
+    margin-right: 12px;
+}
+
+.photo-box {
+    width: 100%;
+    height: 360px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: var(--card);
+    border: 1px solid rgba(182,255,69,.2);
+}
+
+.photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.screenshot {
+    width: 100%;
+    height: 370px;
+    object-fit: contain;
+    object-position: center;
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(182,255,69,.2);
+    border-radius: 10px;
+    padding: 8px;
+    transition: .3s;
+}
+
+.screenshot:hover {
+    transform: scale(1.025);
+    border-color: var(--green);
+}
+
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.tech {
+    text-align: center;
+    padding: 25px 10px;
+    border-radius: 12px;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,.1);
+    transition: .3s;
+}
+
+.tech:hover {
+    transform: translateY(-5px);
+    border-color: rgba(182,255,69,.5);
+}
+
+.tech strong {
+    display: block;
+    font-family: 'Oswald', sans-serif;
+    color: var(--green);
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.tech span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.qr-container {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 18px;
+    background: #fff;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+
+#qrcode {
+    width: 140px;
+    height: 140px;
+}
+
+.qr-caption {
+    color: #111;
+    font-size: 11px;
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+.site-link {
+    color: var(--green);
+    font-size: 14px;
+    margin-top: 12px;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 800px) {
+    body {
+        overflow: auto;
+    }
+
+    .presentation {
+        min-height: 100vh;
+        height: auto;
+    }
+
+    .slide {
+        min-height: 100vh;
+        height: auto;
+        padding: 55px 6%;
+        padding-bottom: 45px;
+        overflow-y: auto;
+        justify-content: flex-start;
+    }
+
+    .two-columns {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tech-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .photo-box {
+        height: 230px;
+    }
+
+    .screenshot {
+        height: 240px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="orb one"></div>
+<div class="orb two"></div>
+
+<div class="presentation">
+
+<!-- СЛАЙД 1. ОБЛОЖКА -->
+<section class="slide active">
+    <div class="slide-content">
+        <div class="eyebrow">Презентация веб-проекта</div>
+
+        <h1>JOGA<br><span class="green">BONITO.</span></h1>
+
+        <p class="subtitle">
+            Платформа для поиска и продажи брендовой одежды second-hand.
+            Стиль, качество и индивидуальность в одном месте.
+        </p>
+
+        <div class="author">Стеблякова Полина • ИСР 24-1</div>
+
+        <div style="margin-top:30px">
+            <span class="tag">Second-hand</span>
+            <span class="tag">Streetwear</span>
+            <span class="tag">Online platform</span>
+        </div>
+    </div>
+</section>
+
+<!-- СЛАЙД 2. ИДЕЯ ПРОЕКТА -->
+<section class="slide">
+    <div class="slide-content">
+        <div class="eyebrow">01 / Концепция</div>
+        <h2>Идея <span class="green">проекта</span></h2>
+
+        <div class="two-columns">
+            <div>
+                <p class="subtitle">
+                    Joga Bonito — сайт для продажи оригинальной брендовой
+                    одежды second-hand. Основная идея проекта заключается
+                    в том, чтобы сделать поиск интересных вещей удобным,
+                    быстрым и доступным.
+                </p>
+
+                <ul>
+                    <li>Оригинальные брендовые вещи</li>
+                    <li>Удобный каталог товаров</li>
+                    <li>Подробная информация о каждой вещи</li>
+                    <li>Возможность оставить заявку</li>
+                </ul>
+            </div>
+
+            <div class="photo-box">
+                <img src="images/main.jpg" alt="Joga Bonito">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- СЛАЙД 3. ЦЕЛИ И ЗАДАЧИ -->
+<section class="slide">
+    <div class="slide-content">
+        <div class="eyebrow">02 / Задачи</div>
+        <h2>Цели и <span class="green">задачи</span></h2>
+
+        <div class="grid">
+            <div class="card">
+                <div class="number">01</div>
+                <h3>Разработка</h3>
+                <p>Создание удобного и современного сайта с понятной структурой и навигацией.</p>
+            </div>
+
+            <div class="card">
+                <div class="number">02</div>
+                <h3>Каталог</h3>
+                <p>Размещение товаров с фотографиями, описаниями и характеристиками.</p>
+            </div>
+
+            <div class="card">
+                <div class="number">03</div>
+                <h3>Функциональность</h3>
+                <p>Реализация избранного, формы заявок и административной панели.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- СЛАЙД 4. СТИЛЬ -->
+<section class="slide">
+    <div class="slide-content">
+        <div class="eyebrow">03 / Визуальная концепция</div>
+        <h2>Стиль <span class="green">бренда</span></h2>
+
+        <div class="two-columns">
+            <div>
+                <p class="subtitle">
+                    Визуальное оформление сайта основано на эстетике
+                    уличной моды и футбольной культуры. Дизайн сочетает
+                    минимализм, контрастные цвета и акцентную типографику.
+                </p>
+
+                <ul>
+                    <li>Тёмная цветовая палитра</li>
+                    <li>Яркие зелёные акценты</li>
+                    <li>Крупные заголовки</li>
+                    <li>Минималистичные элементы интерфейса</li>
+                </ul>
+            </div>
+
+            <div class="photo-box">
+                <img src="images/clothes1.jpg" alt="Одежда">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- СЛАЙД 5. КАТАЛОГ -->
+<section class="slide">
+    <div class="slide-content">
+        <div class="eyebrow">04 / Основной функционал</div>
+        <h2>Каталог <span class="green">товаров</span></h2>
+
+        <div class="two-columns">
+            <div>
+                <p class="subtitle">
+                    Каталог позволяет пользователям просматривать
+                    представленные товары и выбирать подходящие вещи.
+                </p>
+
+                <ul>
+                    <li>Фотографии товаров</li>
+                    <li>Название и описание</li>
+                    <li>Информация о бренде</li>
+                    <li>Стоимость товара</li>
+                    <li>Переход к карточке товара</li>
+                </ul>
+            </div>
+
+            <div class="photo-box">
+                <img src="images/catalog.jpg" alt="Каталог товаров">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- СЛАЙД 6. КАРТОЧКА ТОВАРА -->
+<section class="slide">
+    <div class="slide-content">
+        <div class="eyebrow">05 / Информация о товаре</div>
+        <h2>Карточка <span class="green">товара</span></h2>
+
+        <div class="two-columns">
+            <div class="photo-box">
+                <img src="images/clothes2.jpg" alt="Карточка товара">
+            </div>
+
+            <div>
+                <p class="subtitle">
+                    Каждая вещь имеет отдельную карточку, в которой
+                    пользователь может ознакомиться с её характеристиками.
+                </p>
+
+                <ul>
+                    <li>Изображение товара</li>
+                    <li>Название и бренд</li>
+                    <li>Описание и характеристики</li>
+                    <li>Цена</li>
+                    <li>Добавление в избранное</li>
+                    <li>Возможность оставить заявку</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- СЛАЙД 7. ИЗБРАННОЕ -->
+<section class="slide">
+    <div class="slide-content">
+        <div class="eyebrow">06 / Дополнительная функция</div>
+        <h2>Раздел <span class="green">избранное</span></h2>
+
+        <div class="two-columns">
+            <div>
+                <p class="subtitle">
+                    Пользователь может сохранять понравившиеся товары
+                    в избранное, чтобы вернуться к ним позже.
+                </p>
+
+                <ul>
+                    <li>Добавление товаров в избранное</li>
+                    <li>Просмотр сохранённых товаров</li>
+                    <li>Удаление товаров из списка</li>
+                    <li>Быстрый доступ к понравившимся вещам</li>
+                </ul>
+            </div>
+
+            <img src="images/favorites.jpg"
+                 class="screenshot"
+                 alt="Скриншот избранного">
+        </div>
+    </div>
+</section>
+
+<!-- СЛАЙД 8. ЗАЯВКИ -->
+<section class="slide">
+    <div class="slide-content">
+        <div class="eyebrow">07 / Обратная связь</div>
+        <h2>Отправка <span class="green">заявок</span></h2>
+
+        <div class="two-columns">
+            <div>
+                <p class="subtitle">
+                    На сайте предусмотрена возможность отправить заявку
+                    на заинтересовавший товар. После заполнения формы
+                    пользователь получает сообщение об успешной отправке.
+                </p>
+
+                <ul>
+                    <li>Форма обратной связи</li>
+                    <li>Ввод контактных данных</li>
+                    <li>Отправка заявки</li>
+                    <li>Уведомление об успешной отправке</li>
+                </ul>
+            </div>
+
+            <img src="images/request.jpg"
+                 class="screenshot"
+                 alt="Скриншот заявки">
+        </div>
+    </div>
+</section>
+
+<!-- СЛАЙД 9. АДМИНИСТРАТИВНАЯ ПАНЕЛЬ -->
+<section class="slide">
+    <div class="slide-content">
+        <div class="eyebrow">08 / Управление сайтом</div>
+        <h2>Административная <span class="green">панель</span></h2>
+
+        <div class="two-columns">
+            <div>
+                <p class="subtitle">
+                    Для управления содержимым сайта предусмотрена
+                    административная панель. Она позволяет изменять
+                    каталог без ручного редактирования каждой страницы.
+                </p>
+
+                <ul>
+                    <li>Добавление новых товаров</li>
+                    <li>Изменение описаний</li>
+                    <li>Загрузка фотографий</li>
+                    <li>Редактирование информации</li>
+                    <li>Удаление товаров</li>
+                </ul>
+            </div>
+
+            <div class="photo-box">
+                <img src="images/admin.jpg" alt="Административная панель">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- СЛАЙД 10. ТЕХНОЛОГИИ -->
+<section class="slide">
+    <div class="slide-content">
+        <div class="eyebrow">09 / Разработка</div>
+        <h2>Технологии <span class="green">разработки</span></h2>
+
+        <p class="subtitle">
+            При разработке проекта использовались следующие языки
+            программирования и технологии:
+        </p>
+
+        <div class="tech-grid">
+            <div class="tech">
+                <strong>HTML</strong>
+                <span>Структура страниц</span>
+            </div>
+
+            <div class="tech">
+                <strong>CSS</strong>
+                <span>Оформление и дизайн</span>
+            </div>
+
+            <div class="tech">
+                <strong>JS</strong>
+                <span>Интерактивность</span>
+            </div>
+
+            <div class="tech">
+                <strong>PHP</strong>
+                <span>Серверная логика и админ-панель</span>
+            </div>
+
+            <div class="tech">
+                <strong>JSON</strong>
+                <span>Хранение и обработка данных</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- СЛАЙД 11. ИТОГИ -->
+<section class="slide">
+    <div class="slide-content">
+        <div class="eyebrow">10 / Завершение</div>
+
+        <div class="two-columns">
+            <div>
+                <h2>JOGA<br><span class="green">BONITO.</span></h2>
+
+                <p class="subtitle">
+                    В результате был разработан сайт для продажи
+                    брендовой одежды second-hand с каталогом товаров,
+                    избранным, отправкой заявок и административной панелью.
+                </p>
+
+                <p class="site-link">jogabonto.site.je</p>
+
+                <div style="margin-top:25px">
+                    <span class="tag">Спасибо за внимание</span>
+                </div>
+            </div>
+
+            <div>
+                <div class="qr-container">
+                    <div id="qrcode"></div>
+                    <div class="qr-caption">ОТКРОЙТЕ САЙТ</div>
+                </div>
+
+                <p class="subtitle" style="font-size:13px">
+                    Отсканируйте QR-код, чтобы перейти к проекту.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+let current = 0;
+
+// Создание QR-кода
+new QRCode(document.getElementById("qrcode"), {
+    text: "https://jogabonto.site.je/index.html",
+    width: 140,
+    height: 140,
+    colorDark: "#080b09",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.H
+});
+
+// Анимация элементов активного слайда
+function animateElements() {
+    const active = document.querySelector('.slide.active');
+
+    const elements = active.querySelectorAll(
+        'h1, h2, h3, p, .card, .photo-box, .tech, .tag, .screenshot, .qr-container'
+    );
+
+    elements.forEach((element, index) => {
+        element.animate(
+            [
+                { opacity: 0, transform: 'translateY(18px)' },
+                { opacity: 1, transform: 'translateY(0)' }
+            ],
+            {
+                duration: 500,
+                delay: index * 65,
+                fill: 'both',
+                easing: 'ease-out'
+            }
+        );
+    });
+}
+
+// Переключение слайдов
+function showSlide(index) {
+    slides[current].classList.remove('active');
+
+    current = (index + slides.length) % slides.length;
+
+    slides[current].classList.add('active');
+
+    animateElements();
+}
+
+function changeSlide(direction) {
+    showSlide(current + direction);
+}
+
+// Управление клавиатурой
+document.addEventListener('keydown', function(event) {
+    if (
+        event.key === 'ArrowRight' ||
+        event.key === ' '
+    ) {
+        event.preventDefault();
+        changeSlide(1);
+    }
+
+    if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        changeSlide(-1);
+    }
+});
+
+animateElements();
+</script>
+
+</body>
+</html>
